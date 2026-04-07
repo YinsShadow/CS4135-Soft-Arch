@@ -25,31 +25,42 @@ const BookList = () => {
     }
   };
 
-  // const returnBook = async (borrowId) => {
-  //   try {
-  //     await bookApi.post(`/borrow/${borrowId}/return`);
-  //     alert('Book returned successfully!');
-  //     fetchBooks(); // refresh list
-  //   } catch (error) {
-  //     alert(error.response?.data || 'Could not return book');
-  //   }
-  // };
+// const returnBook = async (borrowId) => {
+// try {
+// await bookApi.post(/borrow/${borrowId}/return);
+// alert('Book returned successfully!');
+// fetchBooks(); // refresh list
+// } catch (error) {
+// alert(error.response?.data || 'Could not return book');
+// }
+// }; 
 
   return (
-    <div>
-      <h1>Welcome to the E-Library</h1>
-      <h2>Book Catalogue (BookList.js)</h2>
-      <ul>
+    <div className="book-container">
+      <h1 className="title">Welcome to the E-Library</h1>
+      <h2 className="subtitle">Book Catalogue</h2>
+
+      <div className="book-grid">
         {books.map((book) => (
-          <li key={book.bookId}>
-            <strong>{book.title}</strong> by {book.author}<br />
-            Status: {book.availabilityStatus}
+          <div key={book.bookId} className="book-card">
+            <h3 className="book-title">{book.title}</h3>
+            <p className="book-author">by {book.author}</p>
+
+            <p className="book-status">
+              Status: <span>{book.availabilityStatus}</span>
+            </p>
+
             {user && book.availabilityStatus === 'AVAILABLE' && (
-              <button onClick={() => borrowBook(book.bookId)}>Borrow</button>
+              <button
+                className="borrow-btn"
+                onClick={() => borrowBook(book.bookId)}
+              >
+                Borrow
+              </button>
             )}
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 };
