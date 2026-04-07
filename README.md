@@ -7,6 +7,8 @@ mvn clean install
 mvn compile
 🔹 Run your Spring Boot app
 mvn spring-boot:run
+
+
 🚀 What you should do right now
 
 Run:
