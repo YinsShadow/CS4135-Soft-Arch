@@ -7,6 +7,8 @@ public class Book {
     private String availabilityStatus;
     private int numberOfBooks;
 
+    public Book() {}
+
     public Book(String bookId, String title, String author, String availabilityStatus, int numberOfBooks) {
         this.bookId = bookId;
         this.title = title;
