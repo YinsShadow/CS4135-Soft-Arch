@@ -37,8 +37,9 @@ const BookList = () => {
 
   return (
     <div>
-      <h2>Book Catalogue</h2>
-      <ul>
+      <h1>Welcome to the E-Library</h1>
+      <h2>Book Catalogue (BookList.js)</h2>
+      {/* <ul>
         {books.map((book) => (
           <li key={book.bookId}>
             <strong>{book.title}</strong> by {book.author}<br />
@@ -48,7 +49,7 @@ const BookList = () => {
             )}
           </li>
         ))}
-      </ul>
+      </ul> */}
     </div>
   );
 };
