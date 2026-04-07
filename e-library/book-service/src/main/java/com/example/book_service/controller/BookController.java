@@ -1,15 +1,18 @@
 package com.example.book_service.controller;
 
-import java.util.List;
-
-import com.example.book_service.model.Book;
-import com.example.book_service.model.Borrowing;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.book_service.model.Book;
+import com.example.book_service.model.Borrowing;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
@@ -17,9 +20,9 @@ public class BookController {
 
     // Mock Database
     private List<Book> bookCatalogue = new ArrayList<>(List.of(
-            new Book("CS101", "Intro to Algorithms", "Thomas Cormen", "AVAILABLE"),
-            new Book("MATH202", "Calculus II", "James Stewart", "BORROWED"),
-            new Book("ENG301", "Creative Writing", "Stephen King", "AVAILABLE")
+            new Book("CS101", "Intro to Algorithms", "Thomas Cormen", "AVAILABLE", 3),
+            new Book("MATH202", "Calculus II", "James Stewart", "BORROWED", 0),
+            new Book("ENG301", "Creative Writing", "Stephen King", "AVAILABLE", 1)
     ));
 
     private List<Borrowing> userBorrowings = new ArrayList<>(List.of(
@@ -48,12 +51,17 @@ public class BookController {
     public ResponseEntity<String> borrowBook(@PathVariable String bookId) {
         for (Book book : bookCatalogue) {
             if (book.getBookId().equals(bookId)) {
-                if (!"AVAILABLE".equals(book.getAvailabilityStatus())) {
+                if (!"AVAILABLE".equals(book.getAvailabilityStatus()) || book.getNumberOfBooks() < 1) {
                     return ResponseEntity.badRequest().body("Book is already checked out.");
                 }
 
                 // Update book status
-                book.setAvailabilityStatus("BORROWED");
+                if (book.getNumberOfBooks() > 0){
+                    book.setNumberOfBooks(book.getNumberOfBooks() - 1);
+                    book.setAvailabilityStatus("BORROWED");
+                } else {
+                    return ResponseEntity.badRequest().body("Book is already checked out.");
+                }
 
                 // Create new borrowing record
                 String newBorrowId = UUID.randomUUID().toString().substring(0, 8);
@@ -74,6 +82,7 @@ public class BookController {
                 // Make the book available again
                 for (Book book : bookCatalogue) {
                     if (book.getBookId().equals(b.getBookId())) {
+                        book.setNumberOfBooks(book.getNumberOfBooks() + 1);
                         book.setAvailabilityStatus("AVAILABLE");
                         break;
                     }
