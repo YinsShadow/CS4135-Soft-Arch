@@ -1,0 +1,58 @@
+/* MyFines.css */
+
+.fines-container {
+  padding: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.fines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.fine-card {
+  background-color: #fff8f0;
+  border: 1px solid #ffd6a5;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  text-align: left;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.fine-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.fine-card button {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff6b6b;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.fine-card button:hover {
+  background-color: #ee4b4b;
+}
+
+.issue-test-fine-btn {
+  margin-bottom: 20px;
+  background: #ffe3e3;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.issue-test-fine-btn:hover {
+  background: #ffcccc;
+}
