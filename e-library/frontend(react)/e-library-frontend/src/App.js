@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import BookList from './components/BookList';
 import MyBorrowings from './components/MyBorrowings';
 import MyFines from './components/MyFines';
+import './App.css';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -14,11 +15,20 @@ const Navbar = () => {
   if (!user) return null;
 
   return (
-    <nav>
-      <Link to="/">Books</Link>
-      <Link to="/borrowings">My Borrowings</Link>
-      <Link to="/fines">My Fines</Link>
-      <button onClick={logout}>Logout</button>
+    <nav className="nav">
+      <div className="nav-left">
+        <h2 className="logo">E-Library</h2>
+      </div>
+
+      <div className="nav-center">
+        <Link to="/" className="nav-link">Books</Link>
+        <Link to="/borrowings" className="nav-link">My Borrowings</Link>
+        <Link to="/fines" className="nav-link">My Fines</Link>
+      </div>
+
+      <div className="nav-right">
+        <button onClick={logout} className="logout-btn">Logout</button>
+      </div>
     </nav>
   );
 };
