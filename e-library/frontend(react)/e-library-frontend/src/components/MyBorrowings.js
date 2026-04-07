@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { bookApi } from '../api';
+import './MyBorrowings.css';
 
 const MyBorrowings = () => {
   const [borrowings, setBorrowings] = useState([]);
@@ -9,8 +10,12 @@ const MyBorrowings = () => {
   }, []);
 
   const fetchBorrowings = async () => {
-    const response = await bookApi.get('/borrow/me');
-    setBorrowings(response.data);
+    try {
+      const response = await bookApi.get('/borrow/me');
+      setBorrowings(response.data);
+    } catch (error) {
+      console.error('Failed to fetch borrowings:', error);
+    }
   };
 
   const returnBook = async (borrowId) => {
@@ -18,26 +23,28 @@ const MyBorrowings = () => {
       await bookApi.post(`/borrow/${borrowId}/return`);
       fetchBorrowings(); // refresh
     } catch (error) {
-      alert(error.response?.data);
+      alert(error.response?.data || 'Could not return book');
     }
   };
 
   return (
-    <div>
+    <div className="borrowings-container">
       <h2>My Borrowings</h2>
       {borrowings.length === 0 ? (
         <p>No active borrowings.</p>
       ) : (
-        <ul>
+        <div className="borrowings-grid">
           {borrowings.map((b) => (
-            <li key={b.borrowId}>
-              Book ID: {b.bookId} - Due: {b.dueDate}
+            <div className="borrow-card" key={b.borrowId}>
+              <p><strong>Book ID:</strong> {b.bookId}</p>
+              <p><strong>Due:</strong> {b.dueDate}</p>
+              <p><strong>Status:</strong> {b.status}</p>
               {b.status === 'ACTIVE' && (
                 <button onClick={() => returnBook(b.borrowId)}>Return</button>
               )}
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
