@@ -1,6 +1,9 @@
 package com.example.user_service.controller;
 
 import java.util.Map;
+import java.util.List;                   // For List<User>
+import java.io.IOException;              // For reading/writing files
+import org.springframework.web.bind.annotation.RequestParam;  // For @RequestParam
 
 import com.example.user_service.service.UserService;
 import com.example.user_service.model.User;
