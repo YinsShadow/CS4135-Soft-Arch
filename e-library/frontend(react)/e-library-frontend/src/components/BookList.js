@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import api from '../api';
+import { bookApi } from '../api';
 import { useAuth } from '../context/AuthContext';
 
 const BookList = () => {
@@ -7,19 +7,19 @@ const BookList = () => {
   const { user } = useAuth();
 
   useEffect(() => {
-    fetchBooks();
+    // fetchBooks();
   }, []);
 
   const fetchBooks = async () => {
-    const response = await api.get('/books');
+    const response = await bookApi.get('/books');
     setBooks(response.data);
   };
 
   const borrowBook = async (bookId) => {
     try {
-      await api.post(`/borrow/${bookId}`);
+      await bookApi.post(`/borrow/${bookId}`);
       alert('Book borrowed successfully!');
-      fetchBooks(); // refresh list
+      // fetchBooks(); // refresh list
     } catch (error) {
       alert(error.response?.data || 'Could not borrow book');
     }
@@ -27,9 +27,9 @@ const BookList = () => {
 
   const returnBook = async (borrowId) => {
     try {
-      await api.post(`/borrow/${borrowId}/return`);
+      await bookApi.post(`/borrow/${borrowId}/return`);
       alert('Book returned successfully!');
-      fetchBooks(); // refresh list
+      // fetchBooks(); // refresh list
     } catch (error) {
       alert(error.response?.data || 'Could not return book');
     }
