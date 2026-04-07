@@ -24,7 +24,7 @@ public class BookService {
         if (!booksFile.exists()) {
             List<Book> initialBooks = List.of(
                     new Book("CS101", "Intro to Algorithms", "Thomas Cormen", "AVAILABLE", 3),
-                    new Book("MATH202", "Calculus II", "James Stewart", "BORROWED", 0),
+                    new Book("MATH202", "Calculus II", "James Stewart", "UNAVAILABLE", 0),
                     new Book("ENG301", "Creative Writing", "Stephen King", "AVAILABLE", 1)
             );
             mapper.writeValue(booksFile, initialBooks);
@@ -87,7 +87,7 @@ public class BookService {
 
         targetBook.setNumberOfBooks(targetBook.getNumberOfBooks() - 1);
         if (targetBook.getNumberOfBooks() == 0) {
-            targetBook.setAvailabilityStatus("BORROWED");
+            targetBook.setAvailabilityStatus("UNAVAILABLE");
         }
 
         saveBooks(books);
