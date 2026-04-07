@@ -1,6 +1,9 @@
 package com.example.user_service.controller;
 
 import java.util.Map;
+import java.util.List;                   // For List<User>
+import java.io.IOException;              // For reading/writing files
+import org.springframework.web.bind.annotation.RequestParam;  // For @RequestParam
 
 import com.example.user_service.service.UserService;
 import com.example.user_service.model.User;
@@ -24,6 +27,14 @@ public class AuthController {
 
     @Autowired
     private UserService userService;
+
+    @GetMapping("/users")
+    public List<User> getAllUsers(@RequestParam String role) throws IOException {
+        if (!"ADMIN".equals(role)) {
+            throw new RuntimeException("Access denied");
+        }
+        return userService.getUsers();
+    }
 
     @GetMapping("/")
     public String home() {
