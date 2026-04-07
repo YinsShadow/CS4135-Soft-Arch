@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import api from '../api';
+import { paymentApi } from '../api';
 
 const MyFines = () => {
   const [fines, setFines] = useState([]);
@@ -9,13 +9,13 @@ const MyFines = () => {
   }, []);
 
   const fetchFines = async () => {
-    const response = await api.get('/fines/me');
+    const response = await paymentApi.get('/fines/me');
     setFines(response.data);
   };
 
   const payFine = async (fineId) => {
     try {
-      await api.post(`/fines/${fineId}/pay`);
+      await paymentApi.post(`/fines/${fineId}/pay`);
       fetchFines(); // refresh
     } catch (error) {
       alert(error.response?.data);

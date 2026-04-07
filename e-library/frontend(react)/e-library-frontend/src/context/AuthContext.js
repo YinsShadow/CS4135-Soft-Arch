@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import api from '../api';
+import { userApi } from '../api';
 
 const AuthContext = createContext();
 
@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const response = await userApi.post('/auth/login', { email, password });
       const { token, userId, role } = response.data;
       localStorage.setItem('token', token);
       localStorage.setItem('userId', userId);
@@ -35,7 +35,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (email, password, name, contactInfo) => {
     try {
-      await api.post('/auth/register', { email, password, name, contactInfo });
+      await userApi.post('/auth/register', { email, password, name, contactInfo });
       return { success: true };
     } catch (error) {
       return { success: false, message: error.response?.data || 'Registration failed' };
