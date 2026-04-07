@@ -7,7 +7,7 @@ const BookList = () => {
   const { user } = useAuth();
 
   useEffect(() => {
-    // fetchBooks();
+    fetchBooks();
   }, []);
 
   const fetchBooks = async () => {
@@ -19,27 +19,27 @@ const BookList = () => {
     try {
       await bookApi.post(`/borrow/${bookId}`);
       alert('Book borrowed successfully!');
-      // fetchBooks(); // refresh list
+      fetchBooks(); // refresh list
     } catch (error) {
       alert(error.response?.data || 'Could not borrow book');
     }
   };
 
-  const returnBook = async (borrowId) => {
-    try {
-      await bookApi.post(`/borrow/${borrowId}/return`);
-      alert('Book returned successfully!');
-      // fetchBooks(); // refresh list
-    } catch (error) {
-      alert(error.response?.data || 'Could not return book');
-    }
-  };
+  // const returnBook = async (borrowId) => {
+  //   try {
+  //     await bookApi.post(`/borrow/${borrowId}/return`);
+  //     alert('Book returned successfully!');
+  //     fetchBooks(); // refresh list
+  //   } catch (error) {
+  //     alert(error.response?.data || 'Could not return book');
+  //   }
+  // };
 
   return (
     <div>
       <h1>Welcome to the E-Library</h1>
       <h2>Book Catalogue (BookList.js)</h2>
-      {/* <ul>
+      <ul>
         {books.map((book) => (
           <li key={book.bookId}>
             <strong>{book.title}</strong> by {book.author}<br />
@@ -49,7 +49,7 @@ const BookList = () => {
             )}
           </li>
         ))}
-      </ul> */}
+      </ul>
     </div>
   );
 };
