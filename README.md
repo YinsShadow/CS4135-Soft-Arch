@@ -11,10 +11,6 @@ mvn spring-boot:run
 
 🚀 What you should do right now
 
-Run:
+cd into e-library
 
-mvn clean install -U
-
-Then:
-
-mvn spring-boot:run
+run .\ignition.bat 
