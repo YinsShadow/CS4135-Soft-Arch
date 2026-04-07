@@ -25,6 +25,14 @@ public class AuthController {
     @Autowired
     private UserService userService;
 
+    @GetMapping("/users")
+    public List<User> getAllUsers(@RequestParam String role) throws IOException {
+        if (!"ADMIN".equals(role)) {
+            throw new RuntimeException("Access denied");
+        }
+        return userService.getUsers();
+    }
+
     @GetMapping("/")
     public String home() {
         return "User Service is running!";
