@@ -29,16 +29,6 @@ const BookList = () => {
         }
     };
 
-// const returnBook = async (borrowId) => {
-// try {
-// await bookApi.post(/borrow/${borrowId}/return);
-// alert('Book returned successfully!');
-// fetchBooks(); // refresh list
-// } catch (error) {
-// alert(error.response?.data || 'Could not return book');
-// }
-// };
-
   return (
     <div className="book-container">
       <h1 className="title">Welcome to the E-Library</h1>
@@ -52,6 +42,9 @@ const BookList = () => {
 
             <p className="book-status">
               Status: <span>{book.availabilityStatus}</span>
+            </p>
+            <p className="book-quantity">
+              Quantity Left: <span>{book.numberOfBooks}</span>
             </p>
 
             {user && book.availabilityStatus === 'AVAILABLE' && (
