@@ -56,3 +56,22 @@
 .issue-test-fine-btn:hover {
   background: #ffcccc;
 }
+
+.fines-container h3 {
+  margin-top: 30px;
+  margin-bottom: 10px;
+  color: #333;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 5px;
+}
+
+.fine-card.unpaid {
+  border-left: 6px solid #ff4d4f;
+  background-color: #fff5f5;
+}
+
+.fine-card.paid {
+  border-left: 6px solid #52c41a;
+  background-color: #f6ffed;
+  opacity: 0.75;
+}
