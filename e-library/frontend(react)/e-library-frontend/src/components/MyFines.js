@@ -36,31 +36,57 @@ const MyFines = () => {
     }
   };
 
-  return (
-    <div className="fines-container">
-      <h2>My Fines</h2>
+  const unpaidFines = fines.filter(fine => fine.status === 'UNPAID');
+  const paidFines = fines.filter(fine => fine.status === 'PAID');
 
-      <button className="issue-test-fine-btn" onClick={issueTestFine}>
-         Generate Test Fine ($10.00)
-      </button>
+return (
+  <div className="fines-container">
+    <h2>My Fines</h2>
 
-      {fines.length === 0 ? (
-        <p>No fines.</p>
-      ) : (
-        <div className="fines-grid">
-          {fines.map((fine) => (
-            <div className="fine-card" key={fine.fineId}>
-              <p><strong>Amount:</strong> ${fine.amount.toFixed(2)}</p>
-              <p><strong>Status:</strong> {fine.status}</p>
-              {fine.status === 'UNPAID' && (
-                <button onClick={() => payFine(fine.fineId)}>Pay Now</button>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+    <button className="issue-test-fine-btn" onClick={issueTestFine}>
+      Generate Test Fine ($10.00)
+    </button>
+
+    {fines.length === 0 ? (
+      <p>No fines.</p>
+    ) : (
+      <>
+        {/* UNPAID FINES */}
+        <h3>Unpaid Fines</h3>
+        {unpaidFines.length === 0 ? (
+          <p>No unpaid fines 🎉</p>
+        ) : (
+          <div className="fines-grid">
+            {unpaidFines.map((fine) => (
+              <div className="fine-card unpaid" key={fine.fineId}>
+                <p><strong>Amount:</strong> ${fine.amount.toFixed(2)}</p>
+                <p><strong>Status:</strong> {fine.status}</p>
+                <button onClick={() => payFine(fine.fineId)}>
+                  Pay Now
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* PAID FINES */}
+        <h3>Paid Fines</h3>
+        {paidFines.length === 0 ? (
+          <p>No paid fines yet.</p>
+        ) : (
+          <div className="fines-grid">
+            {paidFines.map((fine) => (
+              <div className="fine-card paid" key={fine.fineId}>
+                <p><strong>Amount:</strong> ${fine.amount.toFixed(2)}</p>
+                <p><strong>Status:</strong> {fine.status}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </>
+    )}
+  </div>
+);
 };
 
 export default MyFines;
