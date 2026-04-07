@@ -58,10 +58,8 @@ public class BookService {
     }
 
     public String borrowBook(String userId, String bookId) throws IOException {
-        // 1. Get all current borrowings
         List<Borrowing> borrowings = getBorrowings();
 
-        // 2. Has this user already borrowed this specific book?
         boolean alreadyBorrowed = borrowings.stream()
                 .anyMatch(b -> b.getUserId() != null
                         && b.getUserId().equals(userId)
@@ -72,7 +70,6 @@ public class BookService {
             return "You have already borrowed a copy of this book.";
         }
 
-        // 3. Find the book in the catalogue
         List<Book> books = getAllBooks();
         Book targetBook = null;
 
@@ -88,7 +85,6 @@ public class BookService {
             return "No copies available right now.";
         }
 
-        // 4. Subtract quantity and update status if 0
         targetBook.setNumberOfBooks(targetBook.getNumberOfBooks() - 1);
         if (targetBook.getNumberOfBooks() == 0) {
             targetBook.setAvailabilityStatus("BORROWED");
@@ -96,9 +92,8 @@ public class BookService {
 
         saveBooks(books);
 
-        // 5. Create the new borrowing record
         String borrowId = UUID.randomUUID().toString().substring(0, 8);
-        borrowings.add(new Borrowing(borrowId, bookId, userId, "2026-05-15", "ACTIVE"));
+        borrowings.add(new Borrowing(borrowId, bookId, targetBook.getTitle(), userId, "2026-05-15", "ACTIVE"));
         saveBorrowings(borrowings);
 
         return "Success";
@@ -119,7 +114,6 @@ public class BookService {
         if (targetBorrow == null) return "Borrowing record not found";
         saveBorrowings(borrowings);
 
-        // Increase quantity and set to AVAILABLE
         List<Book> books = getAllBooks();
         for (Book b : books) {
             if (b.getBookId().equals(targetBorrow.getBookId())) {
