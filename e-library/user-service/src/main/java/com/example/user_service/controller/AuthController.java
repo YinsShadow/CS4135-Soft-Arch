@@ -2,6 +2,10 @@ package com.example.user_service.controller;
 
 import java.util.Map;
 
+import com.example.user_service.service.UserService;
+import com.example.user_service.model.User;
+import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -15,7 +19,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @CrossOrigin(origins = "http://localhost:3000")
 @RequestMapping("/auth")
+
 public class AuthController {
+
+    @Autowired
+    private UserService userService;
 
     @GetMapping("/")
     public String home() {
@@ -23,18 +31,25 @@ public class AuthController {
     }
     
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody LoginRequest request) {
-        System.out.println("Login request received: " + request.getEmail() + "/" + request.getPassword());
+    public Map<String, Object> login(@RequestBody LoginRequest request) throws Exception {
 
-        if ("test@test.com".equals(request.getEmail()) && "1234".equals(request.getPassword())) {
+        User user = userService.login(request.getEmail(), request.getPassword());
+
+        if (user != null) {
             return Map.of(
                 "token", "fake-jwt-token",
-                "userId", "1",
-                "role", "USER"
+                "userId", user.getUserId(),
+                "role", user.getRole()
             );
         }
 
         throw new RuntimeException("Invalid credentials");
+    }
+
+    @PostMapping("/register")
+    public String register(@RequestBody User user) throws Exception {
+        userService.addUser(user);
+        return "User registered!";
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

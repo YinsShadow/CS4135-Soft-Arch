@@ -29,32 +29,44 @@ const BookList = () => {
         }
     };
 
-    return (
-        <div>
-            <h1>Welcome to the E-Library</h1>
-            <h2>Book Catalogue</h2>
+// const returnBook = async (borrowId) => {
+// try {
+// await bookApi.post(/borrow/${borrowId}/return);
+// alert('Book returned successfully!');
+// fetchBooks(); // refresh list
+// } catch (error) {
+// alert(error.response?.data || 'Could not return book');
+// }
+// };
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', maxWidth: '400px' }}>
-                {books.map((book) => (
-                    <div key={book.bookId} style={{ border: '1px solid #ccc', padding: '10px', borderRadius: '5px' }}>
-                        <strong>{book.title}</strong> by {book.author}<br />
-                        <span style={{ color: book.availabilityStatus === 'AVAILABLE' ? 'green' : 'red' }}>
-              Status: {book.availabilityStatus}
-            </span>
-                        <br />
-                        {user && book.availabilityStatus === 'AVAILABLE' && (
-                            <button
-                                onClick={() => borrowBook(book.bookId)}
-                                style={{ marginTop: '10px', padding: '5px 10px', cursor: 'pointer' }}
-                            >
-                                Borrow Book
-                            </button>
-                        )}
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+  return (
+    <div className="book-container">
+      <h1 className="title">Welcome to the E-Library</h1>
+      <h2 className="subtitle">Book Catalogue</h2>
+
+      <div className="book-grid">
+        {books.map((book) => (
+          <div key={book.bookId} className="book-card">
+            <h3 className="book-title">{book.title}</h3>
+            <p className="book-author">by {book.author}</p>
+
+            <p className="book-status">
+              Status: <span>{book.availabilityStatus}</span>
+            </p>
+
+            {user && book.availabilityStatus === 'AVAILABLE' && (
+              <button
+                className="borrow-btn"
+                onClick={() => borrowBook(book.bookId)}
+              >
+                Borrow
+              </button>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default BookList;

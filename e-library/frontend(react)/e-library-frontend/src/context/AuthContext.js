@@ -33,14 +33,34 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const register = async (email, password, name, contactInfo) => {
-    try {
-      await userApi.post('/auth/register', { email, password, name, contactInfo });
-      return { success: true };
-    } catch (error) {
-      return { success: false, message: error.response?.data || 'Registration failed' };
-    }
-  };
+  // const register = async (email, password, name, contactInfo) => {
+  //   try {
+  //     await userApi.post('/auth/register', { email, password, name, contactInfo });
+  //     return { success: true };
+  //   } catch (error) {
+  //     return { success: false, message: error.response?.data || 'Registration failed' };
+  //   }
+  // };
+  const register = async (name, email, contact, password) => {
+  const response = await fetch("http://localhost:8081/auth/register", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email: email,
+      password: password,
+      userId: Date.now().toString(),
+      role: "USER"
+    }),
+  });
+
+  if (response.ok) {
+    return { success: true };
+  } else {
+    return { success: false, message: "Failed to register" };
+  }
+};
 
   const logout = () => {
     localStorage.removeItem('token');
