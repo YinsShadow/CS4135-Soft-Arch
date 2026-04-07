@@ -21,6 +21,10 @@ REM Start Book Service
 echo Starting Book Service...
 start cmd /k "cd book-service && mvn spring-boot:run"
 
+REM Start Payment Service
+echo Starting Payment Service...
+start cmd /k "cd payment-service && mvn spring-boot:run"
+
 REM Start Frontend
 echo Starting Frontend...
 start cmd /k "cd frontend(react)\e-library-frontend\ && npm install axios react-router-dom && npm start"
