@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { paymentApi } from '../api';
+import { bookApi } from '../api';
 
 const MyBorrowings = () => {
   const [borrowings, setBorrowings] = useState([]);
@@ -9,13 +9,13 @@ const MyBorrowings = () => {
   }, []);
 
   const fetchBorrowings = async () => {
-    const response = await paymentApi.get('/borrow/me');
+    const response = await bookApi.get('/borrow/me');
     setBorrowings(response.data);
   };
 
   const returnBook = async (borrowId) => {
     try {
-      await paymentApi.post(`/borrow/${borrowId}/return`);
+      await bookApi.post(`/borrow/${borrowId}/return`);
       fetchBorrowings(); // refresh
     } catch (error) {
       alert(error.response?.data);
