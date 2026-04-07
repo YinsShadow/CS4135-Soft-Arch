@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
+import AdminDashboard from './pages/AdminDashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import BookList from './components/BookList';
@@ -24,6 +25,11 @@ const Navbar = () => {
         <Link to="/" className="nav-link">Books</Link>
         <Link to="/borrowings" className="nav-link">My Borrowings</Link>
         <Link to="/fines" className="nav-link">My Fines</Link>
+
+        {user.role === "ADMIN" && (
+          <Link to="/admin" className="nav-link">Admin Dashboard</Link>
+        )}
+        
       </div>
 
       <div className="nav-right">
@@ -61,6 +67,14 @@ function App() {
           element={
             <ProtectedRoute>
               <MyFines />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <AdminDashboard />
             </ProtectedRoute>
           }
         />

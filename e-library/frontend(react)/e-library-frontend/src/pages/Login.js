@@ -13,12 +13,17 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const result = await login(email, password);
+    
     if (result.success) {
-      navigate('/');
+    if (result.role === "ADMIN") {
+      navigate("/admin"); // admin dashboard route
     } else {
-      setError(result.message);
+      navigate("/"); // regular user home
     }
-  };
+  } else {
+    setError(result.message);
+  }
+};
 
   return (
     <div className="login-wrapper">
