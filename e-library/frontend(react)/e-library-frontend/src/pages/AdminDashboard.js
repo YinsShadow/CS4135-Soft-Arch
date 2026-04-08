@@ -25,16 +25,6 @@ const AdminDashboard = () => {
     }
   };
 
-  // const banUser = async (userId) => {
-  //   if (!window.confirm('Ban this user?')) return;
-  //   try {
-  //     await fetch(`http://localhost:8081/auth/users/${userId}/ban`, { method: 'POST' });
-  //     fetchUsers();
-  //   } catch {
-  //     alert('Failed to ban user');
-  //   }
-  // };
-
   const deleteUser = async (userId) => {
     if (!window.confirm('Delete this user?')) return;
     try {
@@ -42,6 +32,20 @@ const AdminDashboard = () => {
       fetchUsers();
     } catch {
       alert('Failed to delete user');
+    }
+  };
+
+  const changeRole = async (userId) => {
+    if (!window.confirm("Change this user's role?")) return;
+
+    try {
+      await fetch(`http://localhost:8081/auth/users/${userId}/role`, {
+        method: "POST"
+      });
+
+      fetchUsers();
+    } catch {
+      alert("Failed to update role");
     }
   };
 
@@ -124,8 +128,19 @@ const AdminDashboard = () => {
                     <td>{u.email}</td>
                     <td>{u.role}</td>
                     <td>
-                      {/* <button className="ban" onClick={() => banUser(u.userId)}>Ban</button> */}
-                      <button className="delete" onClick={() => deleteUser(u.userId)}>Delete</button>
+                      <button 
+                        className="edit"
+                        onClick={() => changeRole(u.userId)}
+                      >
+                        {u.role === "ADMIN" ? "Make User" : "Make Admin"}
+                      </button>
+
+                      <button 
+                        className="delete" 
+                        onClick={() => deleteUser(u.userId)}
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 ))}
@@ -133,12 +148,14 @@ const AdminDashboard = () => {
             </table>
           </div>
         );
+
       case 'books':
         return (
           <div>
             <h2>Books Management</h2>
             {bookError && <p className="error">{bookError}</p>}
             <button className="add" onClick={addBook}>Add New Book</button>
+
             <table className="admin-table">
               <thead>
                 <tr>
@@ -166,12 +183,16 @@ const AdminDashboard = () => {
             </table>
           </div>
         );
+
       case 'borrowings':
         return <p>Borrowings / Loans (coming soon)</p>;
+
       case 'fines':
         return <p>Fines / Payments (coming soon)</p>;
+
       case 'stats':
         return <p>Dashboard Stats (coming soon)</p>;
+
       default:
         return null;
     }
@@ -189,6 +210,7 @@ const AdminDashboard = () => {
           <button onClick={() => setActiveSection('stats')}>Dashboard Stats</button>
         </nav>
       </div>
+
       <div className="dashboard-content">
         {renderSection()}
       </div>

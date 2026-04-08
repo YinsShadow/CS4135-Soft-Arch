@@ -64,6 +64,22 @@ public class UserService {
         saveUsers(users);
     }
 
+    public void toggleUserRole(String userId) throws IOException {
+    List<User> users = getUsers();
+
+    for (User user : users) {
+        if (user.getUserId().equals(userId)) {
+            if ("ADMIN".equals(user.getRole())) {
+                user.setRole("USER");
+            } else {
+                user.setRole("ADMIN");
+            }
+        }
+    }
+
+    saveUsers(users);
+}
+
     // ✅ BAN USER (simple version)
     // public void banUser(String userId) throws IOException {
     //     List<User> users = getUsers();
