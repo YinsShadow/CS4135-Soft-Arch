@@ -54,6 +54,12 @@ public class AuthController {
         return ResponseEntity.ok("User deleted successfully");
     }
 
+    @PostMapping("/users/{id}/role")
+public ResponseEntity<String> toggleRole(@PathVariable String id) throws IOException {
+    userService.toggleUserRole(id);
+    return ResponseEntity.ok("User role updated");
+}
+
     @GetMapping("/")
     public String home() {
         return "User Service is running!";
