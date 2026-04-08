@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -50,4 +51,42 @@ public class BookController {
         }
         return ResponseEntity.badRequest().body(result);
     }
+
+//         // ─── ADMIN: ADD NEW BOOK ─────────────────
+//     @PostMapping
+//     public ResponseEntity<String> addBook(@RequestBody Book newBook) {
+//         try {
+//             bookService.addBook(newBook);
+//             return ResponseEntity.ok("Book added successfully");
+//         } catch (IOException e) {
+//             return ResponseEntity.status(500).body("Failed to add book -java");
+//         }
+//     }
+
+//     // ─── ADMIN: DELETE BOOK ─────────────────
+//     @DeleteMapping("/{bookId}")
+//     public ResponseEntity<String> deleteBook(@PathVariable String bookId) {
+//         try {
+//             boolean deleted = bookService.deleteBook(bookId);
+//             if (deleted) return ResponseEntity.ok("Book deleted successfully");
+//             else return ResponseEntity.badRequest().body("Book not found");
+//         } catch (IOException e) {
+//             return ResponseEntity.status(500).body("Failed to delete book");
+//         }
+//     }
+
+//     // ─── ADMIN: UPDATE QUANTITY ─────────────────
+//     @PostMapping("/{bookId}/quantity")
+//     public ResponseEntity<String> updateQuantity(@PathVariable String bookId, @RequestBody Map<String, Integer> request) {
+//         try {
+//             Integer newQuantity = request.get("quantity");
+//             if (newQuantity == null) return ResponseEntity.badRequest().body("Quantity missing");
+
+//             boolean updated = bookService.updateQuantity(bookId, newQuantity);
+//             if (updated) return ResponseEntity.ok("Quantity updated successfully");
+//             else return ResponseEntity.badRequest().body("Book not found");
+//         } catch (IOException e) {
+//             return ResponseEntity.status(500).body("Failed to update quantity");
+//         }
+// }
 }
