@@ -27,6 +27,11 @@ public class UserService {
         return mapper.readValue(file, new TypeReference<List<User>>() {});
     }
 
+    // Save users (NEW helper)
+    public void saveUsers(List<User> users) throws IOException {
+        mapper.writeValue(new File(FILE_PATH), users);
+    }
+
     // Find user for login
     public User login(String email, String password) throws IOException {
         List<User> users = getUsers();
@@ -47,6 +52,29 @@ public class UserService {
 
         users.add(newUser);
 
-        mapper.writeValue(new File(FILE_PATH), users);
+        saveUsers(users);
     }
+
+    // ✅ DELETE USER
+    public void deleteUser(String userId) throws IOException {
+        List<User> users = getUsers();
+
+        users.removeIf(user -> user.getUserId().equals(userId));
+
+        saveUsers(users);
+    }
+
+    // ✅ BAN USER (simple version)
+    // public void banUser(String userId) throws IOException {
+    //     List<User> users = getUsers();
+
+    //     for (User user : users) {
+    //         if (user.getUserId().equals(userId)) {
+    //             // simple approach: change role to BANNED
+    //             user.setRole("BANNED");
+    //         }
+    //     }
+
+    //     saveUsers(users);
+    // }
 }
