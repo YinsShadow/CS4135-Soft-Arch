@@ -127,4 +127,33 @@ public class BookService {
 
         return "Success";
     }
+
+        // ─── ADMIN: ADD BOOK ─────────────────
+    public void addBook(Book newBook) throws IOException {
+        List<Book> books = getAllBooks();
+        books.add(newBook);
+        saveBooks(books);
+    }
+
+     // ─── ADMIN: DELETE BOOK ───────────────
+    public boolean deleteBook(String bookId) throws IOException {
+        List<Book> books = getAllBooks();
+        boolean removed = books.removeIf(b -> b.getBookId().equals(bookId));
+        saveBooks(books);
+        return removed;
+    }
+
+        // ─── ADMIN: UPDATE QUANTITY ──────────
+    public boolean updateQuantity(String bookId, int newQuantity) throws IOException {
+        List<Book> books = getAllBooks();
+        for (Book b : books) {
+            if (b.getBookId().equals(bookId)) {
+                b.setNumberOfBooks(newQuantity);
+                b.setAvailabilityStatus(newQuantity > 0 ? "AVAILABLE" : "UNAVAILABLE");
+                saveBooks(books);
+                return true;
+            }
+        }
+        return false;
+    }
 }

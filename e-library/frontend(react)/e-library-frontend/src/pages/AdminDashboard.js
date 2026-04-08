@@ -68,29 +68,41 @@ const AdminDashboard = () => {
   };
 
   const addBook = async () => {
+    const bookId = prompt('Enter Book ID:');
     const title = prompt('Enter book title:');
     const author = prompt('Enter author name:');
-    if (!title || !author) return;
+    const quantityStr = prompt('Enter quantity:');
+    const numberOfBooks = parseInt(quantityStr, 10);
+
+    if (!bookId || !title || !author || isNaN(numberOfBooks)) return;
 
     try {
-      await bookApi.post('/books', { title, author });
+      await bookApi.post('/books', {
+        bookId,
+        title,
+        author,
+        numberOfBooks,
+        availabilityStatus: numberOfBooks > 0 ? 'AVAILABLE' : 'UNAVAILABLE'
+      });
       fetchBooks();
     } catch {
       alert('Failed to add book');
     }
   };
 
-  const editBook = async (bookId) => {
+  const editBookQuantity = async (bookId) => {
     const book = books.find((b) => b.bookId === bookId);
-    const title = prompt('Edit title:', book.title);
-    const author = prompt('Edit author:', book.author);
-    if (!title || !author) return;
+    if (!book) return;
+
+    const quantityStr = prompt('Enter new quantity:', book.numberOfBooks);
+    const numberOfBooks = parseInt(quantityStr, 10);
+    if (isNaN(numberOfBooks)) return;
 
     try {
-      await bookApi.put(`/books/${bookId}`, { title, author });
+      await bookApi.post(`/books/${bookId}/quantity`, { quantity: numberOfBooks });
       fetchBooks();
     } catch {
-      alert('Failed to edit book');
+      alert('Failed to update quantity');
     }
   };
 
@@ -128,15 +140,15 @@ const AdminDashboard = () => {
                     <td>{u.email}</td>
                     <td>{u.role}</td>
                     <td>
-                      <button 
+                      <button
                         className="edit"
                         onClick={() => changeRole(u.userId)}
                       >
                         {u.role === "ADMIN" ? "Make User" : "Make Admin"}
                       </button>
 
-                      <button 
-                        className="delete" 
+                      <button
+                        className="delete"
                         onClick={() => deleteUser(u.userId)}
                       >
                         Delete
@@ -163,6 +175,7 @@ const AdminDashboard = () => {
                   <th>Title</th>
                   <th>Author</th>
                   <th>Status</th>
+                  <th>Quantity</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -173,8 +186,9 @@ const AdminDashboard = () => {
                     <td>{b.title}</td>
                     <td>{b.author}</td>
                     <td>{b.availabilityStatus}</td>
+                    <td>{b.numberOfBooks}</td>
                     <td>
-                      <button className="edit" onClick={() => editBook(b.bookId)}>Edit</button>
+                      <button className="edit" onClick={() => editBookQuantity(b.bookId)}>Edit quantity</button>
                       <button className="delete" onClick={() => deleteBook(b.bookId)}>Delete</button>
                     </td>
                   </tr>
@@ -204,10 +218,10 @@ const AdminDashboard = () => {
         <h2>E-Library Admin</h2>
         <nav>
           <button onClick={() => setActiveSection('users')}>User Management</button>
-          <button onClick={() => setActiveSection('books')}>Books Management</button>
+          {/* <button onClick={() => setActiveSection('books')}>Books Management</button>
           <button onClick={() => setActiveSection('borrowings')}>Borrowings / Loans</button>
           <button onClick={() => setActiveSection('fines')}>Fines / Payments</button>
-          <button onClick={() => setActiveSection('stats')}>Dashboard Stats</button>
+          <button onClick={() => setActiveSection('stats')}>Dashboard Stats</button> */}
         </nav>
       </div>
 

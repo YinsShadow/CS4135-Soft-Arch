@@ -9,8 +9,16 @@ mvn compile
 mvn spring-boot:run
 
 
-🚀 What you should do right now
+## What you should do right now
 
 cd into e-library
 
 run .\ignition.bat 
+
+## logins 
+
+email: test@test.com  password 1234 role user 
+
+email: admin@library.com password admin123 role admin
+
+email: test@test1.com password 12345 role user  
