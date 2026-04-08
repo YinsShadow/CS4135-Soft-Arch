@@ -45,7 +45,7 @@ public class BookService {
 
     public List<Borrowing> getMyBorrowings(String userId) throws IOException {
         return getBorrowings().stream()
-                .filter(b -> b.getUserId() != null && b.getUserId().equals(userId) && "ACTIVE".equals(b.getStatus()))
+                .filter(b -> b.getUserId() != null && b.getUserId().equals(userId))
                 .collect(Collectors.toList());
     }
 
@@ -86,6 +86,7 @@ public class BookService {
         }
 
         targetBook.setNumberOfBooks(targetBook.getNumberOfBooks() - 1);
+        targetBook.setAvailabilityStatus("BORROWED");
         if (targetBook.getNumberOfBooks() == 0) {
             targetBook.setAvailabilityStatus("UNAVAILABLE");
         }
